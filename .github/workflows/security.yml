@@ -40,7 +40,7 @@ jobs:
       # Upload and wait for analysis result
       - name: Generates BoM and upload to OWASP DTrack
         id: riskscoreFromDT
-        uses: 1024pix/check-dependency-track-action/node@3f4ca48509e2e15b2f201e456d7f7e9fc2fe39f1 # v1.1.2
+        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
         with:
           url: ${{ secrets.DEPENDENCYTRACK_URL }}
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
@@ -61,9 +61,10 @@ jobs:
           SCORE: ${{ needs.check_risk_score.outputs.riskscore }}
           STATUS: ${{ needs.check_risk_score.outputs.status }}
           PR: ${{ github.event.pull_request.number }}
+          DEPTRACK_URL: ${{ secrets.DEPENDENCYTRACK_URL }}
         run: |
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none \
-            --body "Dependency-Track: **${STATUS}**, risk score **${SCORE}**"
+            --body "Dependency-Track: **${STATUS}**, risk score **${SCORE}**. Pour investiguer le score, aller sur la [sur la plateforme Deptrack]($DEPTRACK_URL)"
 
       - name: Fail on policy violation
         env:
