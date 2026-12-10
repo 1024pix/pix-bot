@@ -40,7 +40,7 @@ jobs:
       # Upload and wait for analysis result
       - name: Generates BoM and upload to OWASP DTrack
         id: riskscoreFromDT
-        uses: 1024pix/check-dependency-track-action/node@26edcba957161daf3a5d381f68db571fd45c3b30 # v1.2.1
+        uses: 1024pix/check-dependency-track-action/node@3af0d15884ea8c4d13225457d3616590f9dec1db # v1.3.1
         with:
           url: ${{ secrets.DEPENDENCYTRACK_URL }}
           key: '${{ secrets.DEPENDENCYTRACK_APIKEY }}'
