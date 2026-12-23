@@ -152,13 +152,6 @@ describe('Acceptance | Run | Manifest', function () {
               should_escape: false,
             },
             {
-              command: '/deploy-metabase',
-              description: 'Déploie metabase',
-              should_escape: false,
-              url: `http://${hostname}/slack/commands/deploy-metabase`,
-              usage_hint: '/deploy-metabase',
-            },
-            {
               command: '/deploy-pix-apim',
               description: 'Pour déployer les applications Pix APIM depuis la branche main',
               should_escape: false,
