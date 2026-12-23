@@ -3,19 +3,6 @@ import { fromBranch } from '../common/deployer.js';
 const deployConfiguration = [
   {
     slashCommand: {
-      command: '/deploy-metabase',
-      description: 'Déploie metabase',
-      usage_hint: '/deploy-metabase',
-    },
-    slackReturnText: 'Commande de déploiement de Metabase en production bien reçue.',
-    deployFunction: fromBranch(
-      'metabase-deploy',
-      ['pix-metabase-production', 'pix-data-metabase-production'],
-      'master',
-    ),
-  },
-  {
-    slashCommand: {
       command: '/deploy-pix-apim',
       description: 'Pour déployer les applications Pix APIM depuis la branche main',
       usage_hint: '/deploy-pix-apim',
