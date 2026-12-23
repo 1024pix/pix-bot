@@ -25,15 +25,6 @@ const deployConfiguration = [
   },
   {
     slashCommand: {
-      command: '/deploy-geoapi',
-      description: 'Déploie GeoAPI en production depuis la branche main',
-      usage_hint: '/deploy-geoapi',
-    },
-    slackReturnText: 'Commande de déploiement de GeoAPI en production bien reçue.',
-    deployFunction: fromBranch('geoapi', ['pix-geoapi-production'], 'main'),
-  },
-  {
-    slashCommand: {
       command: '/deploy-pix-360',
       description: 'Pour déployer pix 360 depuis la branche main',
       usage_hint: '/deploy-pix-360',
