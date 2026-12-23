@@ -1,6 +1,8 @@
 import server from '../../../server.js';
 import { createSlackWebhookSignatureHeaders, expect, nock } from '../../test-helper.js';
 
+describe('Acceptance | Run | SlashCommand', function () {
+
   describe('POST /slack/commands/deploy-pix-apim', function () {
     it('responds with 200', async function () {
       const body = {};
