@@ -1,6 +1,3 @@
-import * as dotenv from 'dotenv';
-dotenv.config();
-
 import ecoModeService from './build/services/eco-mode-service.js';
 import { deleteOrphanReviewApps } from './build/usecases/deleteOrphanReviewApps.js';
 import { createCronJob } from './common/services/cron-job.js';

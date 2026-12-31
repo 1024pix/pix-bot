@@ -1,8 +1,3 @@
-// As early as possible in your application, require and configure dotenv.
-// https://www.npmjs.com/package/dotenv#usage
-import * as dotenv from 'dotenv';
-dotenv.config();
-
 import * as Hapi from '@hapi/hapi';
 
 import buildManifest from './build/manifest.js';
