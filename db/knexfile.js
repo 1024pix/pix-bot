@@ -1,9 +1,7 @@
 import { env } from 'node:process';
-import * as url from 'node:url';
-import * as dotenv from 'dotenv';
 
-const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
-dotenv.config({ path: `${__dirname}/../.env` });
+// oxlint-disable-next-line import/no-unassigned-import -- loads environment variables
+import '../load-env.js';
 
 function localAPIPostgresEnv(databaseUrl, knexAsyncStacktraceEnabled) {
   return {

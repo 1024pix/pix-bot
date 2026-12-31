@@ -1,5 +1,5 @@
 // oxlint-disable-next-line import/no-unassigned-import -- loads environment variables
-import 'dotenv/config';
+import './load-env.js';
 
 function _getNumber(numberAsString, defaultIntNumber) {
   const number = parseInt(numberAsString, 10);
