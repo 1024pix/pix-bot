@@ -6,48 +6,49 @@ Pix Bot helps developers and teams who host their applications on [Scalingo](htt
 
 It offers the following services:
 
-- create a Review App;
-- shut down and restart Review Apps, at the time you want, every day of the week;
-- deploy a specific release into production via a secured API;
-- deploy a specific release into production via a Slack command or shortcut (deprecated);
-- call external service after a deployment (CDN invalidation).
-- handle merge queue for configured repositories.
+- create a Review App
+- shut down and restart Review Apps, at the time you want, every day of the week
+- deploy a specific release into production via a secured API
+- deploy a specific release into production via a Slack command or shortcut (deprecated)
+- call external service after a deployment (CDN invalidation)
+- handle merge queue for configured repositories
 
-Pix Bot is deployed into two apps:
+Pix Bot is deployed into two applications:
 
-- Pix Bot Build: contains the commands for the development tools
-- Pix Bot Run: contains the commands related to the releases
+- **Pix Bot Build**: contains the commands for the development tools
+- **Pix Bot Run**: contains the commands related to the releases
 
-[More details about deployment functionnality](https://1024pix.atlassian.net/wiki/spaces/TC1/blog/6097108994/D+ploiements+d+application+sur+Scalingo+avec+Pix+Bot)
+[More details about deployment functionality](https://1024pix.atlassian.net/wiki/spaces/TC1/blog/6097108994/D+ploiements+d+application+sur+Scalingo+avec+Pix+Bot)
 
 ## Run locally
 
-_1/_ Get the sources
+1. Get the sources:
 
-```
-git clone git@github.com:1024pix/pix-bot.git && cd pix-bot
-```
+   ```sh
+   git clone git@github.com:1024pix/pix-bot.git && cd pix-bot
+   ```
 
-_2/_ Execute the configuration script:
+2. Execute the configuration script:
 
-```
-npm run configure
-```
+   ```sh
+   npm run configure
+   ```
 
-_3/_ Start the application
+3. Start the application:
 
-```
-npm start
-```
+   ```sh
+   npm start
+   ```
 
-_4/_ Access the application on http://localhost:3000
+4. Access the application on http://localhost:3000
 
-_5/_ Develop and add wonderful features!
+5. Develop and add wonderful features!
 
-_6/_ Testing `publish` script
+### Testing the `publish` script
+
 You can specify the repository you want to use for `publish` on any GitHub repository.
 
-Prerequisites: The repository shall contain `dev`, `master` and `publish` branches.
+**Prerequisites:** the repository shall contain the `dev`, `master` and `publish` branches.
 
 Command to run the `publish` script:
 
@@ -57,7 +58,7 @@ GITHUB_OWNER=#github_owner# GITHUB_REPOSITORY=#github_repository# GITHUB_PERSONA
 
 ## Deploy an application through Slack
 
-Create a Slack endpoint in [manifest](./run/manifest.js)
+Create a Slack endpoint in the [manifest](./run/manifest.js):
 
 ```js
 manifest.registerSlashCommand({
@@ -75,7 +76,7 @@ manifest.registerSlashCommand({
 
 ### Register the Scalingo application(s)
 
-Add GitHub repository and Scalingo application name in [the mapping](./build/controllers/github.js)
+Add GitHub repository and Scalingo application names in [the mapping](./build/controllers/github.js):
 
 ```js
 const repositoryToScalingoAppsReview = {
@@ -90,59 +91,64 @@ You can have more than one Scalingo application per GitHub repository.
 
 A comment is added to the pull request, including:
 
-- review application URL;
-- review application administration URL.
+- review application URL
+- review application administration URL
 
-Check if the [default template](./build/templates/pull-request-messages/default.md) fit your needs.
+Check if the [default template](./build/templates/pull-request-messages/default.md) fits your needs.
 If not, create a custom one in the folder.
 
 ## Test
 
 ### GitHub integration
 
-Generate a secret and store it in `.env`file `GITHUB_WEBHOOK_SECRET` variable.
+Generate a secret and store it in the `GITHUB_WEBHOOK_SECRET` variable of the `.env` file.
 
-Start the server.
-`npm start`
+Start the server:
 
-Expose it.
-`ngrok http 3000`
+```sh
+npm start
+```
 
-Create a webhook on Github organization (or repository) :
+Expose it:
 
-- Payload URL = https://<SOMETHING>.ngrok.io/github/webhook
-- Content type: application/JSON
-- secret = <GITHUB_WEBHOOK_SECRET>
+```sh
+ngrok http 3000
+```
+
+Create a webhook on the GitHub organization (or repository):
+
+- Payload URL = `https://<SOMETHING>.ngrok.io/github/webhook`
+- Content type: `application/JSON`
+- Secret = `<GITHUB_WEBHOOK_SECRET>`
 - SSL verification = Disabled
-- Which events would you like to trigger this webhook? send me everything
+- Which events would you like to trigger this webhook? Send me everything
 
-Perform some action on Github and check
+Perform some action on GitHub and check that:
 
-- ngrok receive Github request
-- pix-bot API process them
+- ngrok received the GitHub request
+- pix-bot API processed them
 
 ### Test the endpoint on Slack
 
-If you want to test your new endpoint before deploying it,
-you will need to run your server locally and make it visible (with [ngrok][] for example).
+If you want to test your new endpoint before deploying it, you will need to run your server locally and make it visible (with [ngrok][] for example).
 
-Add your new slash command to the corresponding manifest: ./{run,build}/controllers/manifest.js.
+Add your new slash command to the corresponding manifest: `./{run,build}/controllers/manifest.js`.
 
-Go to [https://api.slack.com/apps](https://api.slack.com/apps), and create a new slack app, and create it from a manifest. The manifest is available a {ngrok_url}/{run,build}/manifest.
+Go to [https://api.slack.com/apps](https://api.slack.com/apps), create a new Slack app, and create it from a manifest. The manifest is available at `{ngrok_url}/{run,build}/manifest`.
 
-### Test slack views
+### Test Slack views
 
-Go to http://localhost:3000/slackviews to test and debug slack views.
+Go to http://localhost:3000/slackviews to test and debug Slack views.
 
 ## Deploy
 
-Pix Bot has a Slack command that allow to release itself:
+Pix Bot has a Slack command that allows releasing itself:
 
 ```
 /deploy-pix-bot [patch|minor|major]
 ```
 
-This command will create a tag, a release commit and deploy the applications Pix Bot Build and Pix Bot Run.
+This command will create a tag and a release commit, then deploy the applications Pix Bot Build and Pix Bot Run.
 
 ## License
 
