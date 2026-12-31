@@ -1,0 +1,4 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["db/template.js", "scripts/get-pull-requests-to-release-in-prod.js"]
+}

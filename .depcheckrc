@@ -1,5 +1,0 @@
-ignores: [
-  "eslint-plugin-mocha"
- ]
-
-# "eslint-plugin-mocha" is used as jsPlugin in .oxlintrc.json
