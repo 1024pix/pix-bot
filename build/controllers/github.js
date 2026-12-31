@@ -597,7 +597,7 @@ async function handlePullRequestOpened(
     sha,
   });
 
-  if (creator === 'renovate[bot]') {
+  if (['renovate[bot]', 'pix-service'].includes(creator)) {
     try {
       await dependencies.autoDeployReviewAppsFromTitle({
         prTitle,

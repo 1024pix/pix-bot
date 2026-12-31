@@ -210,7 +210,9 @@ describe('Unit | Controller | Github', function () {
           const pushOnDefaultBranchWebhook = sinon.stub();
 
           // when
-          await githubController._processWebhookAsync(request, { pushOnDefaultBranchWebhook });
+          await githubController._processWebhookAsync(request, {
+            pushOnDefaultBranchWebhook,
+          });
 
           // then
           expect(pushOnDefaultBranchWebhook.calledOnceWithExactly(request)).to.be.true;
@@ -233,7 +235,9 @@ describe('Unit | Controller | Github', function () {
             const handlePullRequest = sinon.stub();
 
             // when
-            await githubController._processWebhookAsync(request, { handlePullRequest });
+            await githubController._processWebhookAsync(request, {
+              handlePullRequest,
+            });
 
             // then
             expect(handlePullRequest.calledOnceWithExactly(request)).to.be.true;
@@ -263,7 +267,10 @@ describe('Unit | Controller | Github', function () {
                 const githubService = { getPullRequestForEvent: sinon.stub() };
 
                 // when
-                await githubController._processWebhookAsync(request, { githubService, mergeQueue });
+                await githubController._processWebhookAsync(request, {
+                  githubService,
+                  mergeQueue,
+                });
 
                 // then
                 expect(mergeQueue.managePullRequest).to.be.calledOnceWithExactly({
@@ -322,7 +329,9 @@ describe('Unit | Controller | Github', function () {
               const mergeQueue = { unmanagePullRequest: sinon.stub() };
 
               // when
-              await githubController._processWebhookAsync(request, { mergeQueue });
+              await githubController._processWebhookAsync(request, {
+                mergeQueue,
+              });
 
               // then
               expect(mergeQueue.unmanagePullRequest).to.be.calledOnceWithExactly({
@@ -352,7 +361,11 @@ describe('Unit | Controller | Github', function () {
             const githubService = { getPullRequestForEvent: sinon.stub() };
 
             // when
-            await githubController._processWebhookAsync(request, { githubService, handleCloseRA, mergeQueue });
+            await githubController._processWebhookAsync(request, {
+              githubService,
+              handleCloseRA,
+              mergeQueue,
+            });
 
             // then
             expect(mergeQueue.unmanagePullRequest).to.be.calledOnceWithExactly({
@@ -382,7 +395,11 @@ describe('Unit | Controller | Github', function () {
             const githubService = { getPullRequestForEvent: sinon.stub() };
 
             // when
-            await githubController._processWebhookAsync(request, { githubService, handleCloseRA, mergeQueue });
+            await githubController._processWebhookAsync(request, {
+              githubService,
+              handleCloseRA,
+              mergeQueue,
+            });
 
             // then
             expect(mergeQueue.unmanagePullRequest).to.be.calledOnceWithExactly({
@@ -417,7 +434,10 @@ describe('Unit | Controller | Github', function () {
               payload: {
                 action: 'completed',
                 repository: { full_name: repositoryName },
-                check_suite: { conclusion: 'failure', pull_requests: [{ number: 123 }] },
+                check_suite: {
+                  conclusion: 'failure',
+                  pull_requests: [{ number: 123 }],
+                },
               },
             };
 
@@ -425,7 +445,10 @@ describe('Unit | Controller | Github', function () {
             const githubService = { getPullRequestForEvent: sinon.stub() };
 
             // when
-            await githubController._processWebhookAsync(request, { githubService, mergeQueue });
+            await githubController._processWebhookAsync(request, {
+              githubService,
+              mergeQueue,
+            });
 
             // then
             expect(mergeQueue.unmanagePullRequest).to.be.calledOnceWithExactly({
@@ -464,12 +487,18 @@ describe('Unit | Controller | Github', function () {
               payload: {
                 action: 'completed',
                 repository: { full_name: repositoryName },
-                check_suite: { conclusion: 'success', pull_requests: [{ number: prNumber }] },
+                check_suite: {
+                  conclusion: 'success',
+                  pull_requests: [{ number: prNumber }],
+                },
               },
             };
 
             const mergeQueue = { managePullRequest: sinon.stub() };
-            const githubService = { isPrLabelledWith: sinon.stub(), getPullRequestForEvent: sinon.stub() };
+            const githubService = {
+              isPrLabelledWith: sinon.stub(),
+              getPullRequestForEvent: sinon.stub(),
+            };
 
             githubService.isPrLabelledWith
               .resolves(false)
@@ -480,7 +509,10 @@ describe('Unit | Controller | Github', function () {
               })
               .resolves(true);
             // when
-            await githubController._processWebhookAsync(request, { githubService, mergeQueue });
+            await githubController._processWebhookAsync(request, {
+              githubService,
+              mergeQueue,
+            });
 
             // then
             expect(mergeQueue.managePullRequest).to.be.calledOnceWithExactly({
@@ -496,12 +528,17 @@ describe('Unit | Controller | Github', function () {
           it('should handle issue comment', async function () {
             // given
             const pullRequest = { labels: [] };
-            const githubService = { getPullRequestForEvent: sinon.stub().resolves(pullRequest) };
+            const githubService = {
+              getPullRequestForEvent: sinon.stub().resolves(pullRequest),
+            };
             const request = {
               headers: {
                 'x-github-event': 'issue_comment',
               },
-              payload: { action: 'edited', comment: { body: 'je suis un commentaire modifié' } },
+              payload: {
+                action: 'edited',
+                comment: { body: 'je suis un commentaire modifié' },
+              },
             };
             const handleIssueComment = sinon.stub().resolves('Handle issue comment');
 
@@ -510,7 +547,10 @@ describe('Unit | Controller | Github', function () {
 
             // then
             expect(result).to.equal('Handle issue comment');
-            expect(handleIssueComment).to.have.been.calledWithExactly({ request, pullRequest });
+            expect(handleIssueComment).to.have.been.calledWithExactly({
+              request,
+              pullRequest,
+            });
           });
         });
 
@@ -752,9 +792,21 @@ describe('Unit | Controller | Github', function () {
         });
 
         // then
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-api-review-pr3' })).to.be.true;
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-admin-review-pr3' })).to.be.true;
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-audit-logger-review-pr3' })).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-api-review-pr3',
+          }),
+        ).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-admin-review-pr3',
+          }),
+        ).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-audit-logger-review-pr3',
+          }),
+        ).to.be.true;
         expect(updateCheckRADeployment).to.have.been.calledWith({
           repositoryName: 'pix',
           pullRequestNumber: 3,
@@ -791,11 +843,23 @@ describe('Unit | Controller | Github', function () {
         });
 
         // then
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-api-review-pr3' })).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-api-review-pr3',
+          }),
+        ).to.be.true;
         expect(deleteReviewAppStub.calledWith('pix-api-review-pr3')).to.be.true;
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-audit-logger-review-pr3' })).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-audit-logger-review-pr3',
+          }),
+        ).to.be.true;
         expect(deleteReviewAppStub.calledWith('pix-audit-logger-review-pr3')).to.be.false;
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-admin-review-pr3' })).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-admin-review-pr3',
+          }),
+        ).to.be.true;
         expect(deleteReviewAppStub.calledWith('pix-admin-review-pr3')).to.be.true;
         expect(updateCheckRADeployment).to.have.been.calledWith({
           repositoryName: 'pix',
@@ -866,8 +930,16 @@ describe('Unit | Controller | Github', function () {
         });
 
         // then
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-api-review-pr3' })).to.be.false;
-        expect(reviewAppRepositoryStub.remove.calledWith({ name: 'pix-admin-review-pr3' })).to.be.true;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-api-review-pr3',
+          }),
+        ).to.be.false;
+        expect(
+          reviewAppRepositoryStub.remove.calledWith({
+            name: 'pix-admin-review-pr3',
+          }),
+        ).to.be.true;
         expect(response).to.contain('pix-api-review-pr3 (deletion failed)');
       });
     });
@@ -878,7 +950,9 @@ describe('Unit | Controller | Github', function () {
       describe('when the project is a fork', function () {
         it('should do nothing', async function () {
           // given
-          const request = { payload: { pull_request: { head: { repo: { fork: true } } } } };
+          const request = {
+            payload: { pull_request: { head: { repo: { fork: true } } } },
+          };
 
           // when
           const result = await githubController.handlePullRequest(request);
@@ -891,7 +965,11 @@ describe('Unit | Controller | Github', function () {
       describe('when there is no RA configured for this repository', function () {
         it('should do nothing', async function () {
           // given
-          const request = { payload: { pull_request: { head: { repo: { name: 'no-ra-app-repo-name' } } } } };
+          const request = {
+            payload: {
+              pull_request: { head: { repo: { name: 'no-ra-app-repo-name' } } },
+            },
+          };
 
           // when
           const result = await githubController.handlePullRequest(request);
@@ -904,7 +982,14 @@ describe('Unit | Controller | Github', function () {
       describe('when the PR is not opened', function () {
         it('should do nothing', async function () {
           // given
-          const request = { payload: { pull_request: { state: 'closed', head: { repo: { name: 'pix' } } } } };
+          const request = {
+            payload: {
+              pull_request: {
+                state: 'closed',
+                head: { repo: { name: 'pix' } },
+              },
+            },
+          };
 
           // when
           const result = await githubController.handlePullRequest(request);
@@ -921,11 +1006,16 @@ describe('Unit | Controller | Github', function () {
           // given
           const handlePullRequestOpened = sinon.stub().resolves('handlePullRequestOpened');
           const request = {
-            payload: { action: 'opened', pull_request: { state: 'open', head: { repo: { name: 'pix' } } } },
+            payload: {
+              action: 'opened',
+              pull_request: { state: 'open', head: { repo: { name: 'pix' } } },
+            },
           };
 
           // when
-          const result = await githubController.handlePullRequest(request, { handlePullRequestOpened });
+          const result = await githubController.handlePullRequest(request, {
+            handlePullRequestOpened,
+          });
 
           // then
           expect(result).to.equal('handlePullRequestOpened');
@@ -938,11 +1028,16 @@ describe('Unit | Controller | Github', function () {
           // given
           const handlePullRequestSynchronize = sinon.stub().resolves('handleHeraSynchronize');
           const request = {
-            payload: { action: 'synchronize', pull_request: { state: 'open', head: { repo: { name: 'pix' } } } },
+            payload: {
+              action: 'synchronize',
+              pull_request: { state: 'open', head: { repo: { name: 'pix' } } },
+            },
           };
 
           // when
-          const result = await githubController.handlePullRequest(request, { handlePullRequestSynchronize });
+          const result = await githubController.handlePullRequest(request, {
+            handlePullRequestSynchronize,
+          });
 
           // then
           expect(result).to.equal('handleHeraSynchronize');
@@ -954,7 +1049,10 @@ describe('Unit | Controller | Github', function () {
         it('does nothing and returns message', async function () {
           // given
           const request = {
-            payload: { action: 'unhandled', pull_request: { state: 'open', head: { repo: { name: 'pix' } } } },
+            payload: {
+              action: 'unhandled',
+              pull_request: { state: 'open', head: { repo: { name: 'pix' } } },
+            },
           };
 
           // when
@@ -991,7 +1089,10 @@ describe('Unit | Controller | Github', function () {
       };
 
       // when
-      await githubController.handlePullRequestOpened(request, { addMessageToPullRequest, githubService });
+      await githubController.handlePullRequestOpened(request, {
+        addMessageToPullRequest,
+        githubService,
+      });
 
       // then
       expect(addMessageToPullRequest).to.have.been.calledWithExactly({
@@ -1007,61 +1108,13 @@ describe('Unit | Controller | Github', function () {
       });
     });
 
-    describe('when user is renovate[bot]', function () {
-      it('should call _autoDeployReviewAppsFromTitle method', async function () {
-        // given
-        const request = {
-          payload: {
-            number: 123,
-            pull_request: {
-              head: {
-                repo: {
-                  name: 'pix',
-                },
-                sha: 'abc123',
-              },
-              title: 'PR title',
-              user: { login: 'renovate[bot]' },
-            },
-          },
-        };
-        const addMessageToPullRequest = sinon.stub().resolves();
-        const autoDeployReviewAppsFromTitle = sinon.stub().resolves();
-        const githubService = {
-          addRADeploymentCheck: sinon.stub().resolves(),
-          editPullRequestComment: sinon.stub().resolves(),
-        };
-
-        // when
-        await githubController.handlePullRequestOpened(request, {
-          addMessageToPullRequest,
-          githubService,
-          autoDeployReviewAppsFromTitle,
-        });
-
-        // then
-        expect(addMessageToPullRequest).to.have.been.calledWithExactly({
-          repositoryName: 'pix',
-          reviewApps: githubController.repositoryToScalingoAppsReview.pix,
-          pullRequestNumber: 123,
-        });
-        expect(githubService.addRADeploymentCheck).to.have.been.calledOnceWithExactly({
-          repository: 'pix',
-          prNumber: 123,
-          status: 'success',
-          sha: 'abc123',
-        });
-        expect(autoDeployReviewAppsFromTitle).to.have.been.calledOnceWithExactly({
-          prTitle: 'PR title',
-          reviewApps: githubController.repositoryToScalingoAppsReview.pix,
-          pullRequestNumber: 123,
-          repository: 'pix',
-          githubService,
-        });
-      });
-
-      describe('when the auto deploy fails', function () {
-        it('should not fail the whole pull request handling', async function () {
+    [
+      { login: 'renovate[bot]', shouldCallAutoDeploy: true },
+      { login: 'pix-service', shouldCallAutoDeploy: true },
+      { login: 'other-login', shouldCallAutoDeploy: false },
+    ].forEach(({ login, shouldCallAutoDeploy }) => {
+      describe(`when user is ${login}`, function () {
+        it(`should ${shouldCallAutoDeploy ? '' : 'not '}call _autoDeployReviewAppsFromTitle method`, async function () {
           // given
           const request = {
             payload: {
@@ -1074,28 +1127,88 @@ describe('Unit | Controller | Github', function () {
                   sha: 'abc123',
                 },
                 title: 'PR title',
-                user: { login: 'renovate[bot]' },
+                user: { login },
               },
             },
           };
           const addMessageToPullRequest = sinon.stub().resolves();
-          const autoDeployReviewAppsFromTitle = sinon.stub().rejects(new Error('Github API error'));
+          const autoDeployReviewAppsFromTitle = sinon.stub().resolves();
           const githubService = {
             addRADeploymentCheck: sinon.stub().resolves(),
             editPullRequestComment: sinon.stub().resolves(),
           };
 
           // when
-          const result = await githubController.handlePullRequestOpened(request, {
+          await githubController.handlePullRequestOpened(request, {
             addMessageToPullRequest,
             githubService,
             autoDeployReviewAppsFromTitle,
           });
 
           // then
-          expect(autoDeployReviewAppsFromTitle).to.have.been.calledOnce;
-          expect(result).to.equal('Commented on PR 123 in repository pix');
+          expect(addMessageToPullRequest).to.have.been.calledWithExactly({
+            repositoryName: 'pix',
+            reviewApps: githubController.repositoryToScalingoAppsReview.pix,
+            pullRequestNumber: 123,
+          });
+          expect(githubService.addRADeploymentCheck).to.have.been.calledOnceWithExactly({
+            repository: 'pix',
+            prNumber: 123,
+            status: 'success',
+            sha: 'abc123',
+          });
+          if (shouldCallAutoDeploy) {
+            expect(autoDeployReviewAppsFromTitle).to.have.been.calledOnceWithExactly({
+              prTitle: 'PR title',
+              reviewApps: githubController.repositoryToScalingoAppsReview.pix,
+              pullRequestNumber: 123,
+              repository: 'pix',
+              githubService,
+            });
+          } else {
+            expect(autoDeployReviewAppsFromTitle).to.not.have.been.called;
+          }
         });
+
+        if (shouldCallAutoDeploy) {
+          describe('when the auto deploy fails', function () {
+            it('should not fail the whole pull request handling', async function () {
+              // given
+              const request = {
+                payload: {
+                  number: 123,
+                  pull_request: {
+                    head: {
+                      repo: {
+                        name: 'pix',
+                      },
+                      sha: 'abc123',
+                    },
+                    title: 'PR title',
+                    user: { login },
+                  },
+                },
+              };
+              const addMessageToPullRequest = sinon.stub().resolves();
+              const autoDeployReviewAppsFromTitle = sinon.stub().rejects(new Error('Github API error'));
+              const githubService = {
+                addRADeploymentCheck: sinon.stub().resolves(),
+                editPullRequestComment: sinon.stub().resolves(),
+              };
+
+              // when
+              const result = await githubController.handlePullRequestOpened(request, {
+                addMessageToPullRequest,
+                githubService,
+                autoDeployReviewAppsFromTitle,
+              });
+
+              // then
+              expect(autoDeployReviewAppsFromTitle).to.have.been.calledOnce;
+              expect(result).to.equal('Commented on PR 123 in repository pix');
+            });
+          });
+        }
       });
     });
   });
@@ -1150,7 +1263,10 @@ describe('Unit | Controller | Github', function () {
           },
         };
 
-        const result = await githubController.handleIssueComment({ request, pullRequest });
+        const result = await githubController.handleIssueComment({
+          request,
+          pullRequest,
+        });
         expect(result).equal('The conditions for editing an issue comment are not met.');
       });
     });
@@ -1184,7 +1300,10 @@ describe('Unit | Controller | Github', function () {
           },
         };
 
-        const result = await githubController.handleIssueComment({ request, pullRequest });
+        const result = await githubController.handleIssueComment({
+          request,
+          pullRequest,
+        });
         expect(result).equal(`Repository is not managed by Pix Bot.`);
       });
     });
@@ -1218,7 +1337,10 @@ describe('Unit | Controller | Github', function () {
           },
         };
 
-        const result = await githubController.handleIssueComment({ request, pullRequest });
+        const result = await githubController.handleIssueComment({
+          request,
+          pullRequest,
+        });
         expect(result).equal(`Ignoring pix-hera comment edition`);
       });
     });
@@ -1252,7 +1374,10 @@ describe('Unit | Controller | Github', function () {
           },
         };
 
-        const result = await githubController.handleIssueComment({ request, pullRequest });
+        const result = await githubController.handleIssueComment({
+          request,
+          pullRequest,
+        });
         expect(result).equal(`No RA for a fork`);
       });
     });
@@ -1286,7 +1411,10 @@ describe('Unit | Controller | Github', function () {
           },
         };
 
-        const result = await githubController.handleIssueComment({ request, pullRequest });
+        const result = await githubController.handleIssueComment({
+          request,
+          pullRequest,
+        });
         expect(result).equal(`No RA for closed PR`);
       });
     });
@@ -1450,7 +1578,14 @@ Removed review apps: pix-api-maddo-review-pr123`);
 
         // when
         await githubController.createReviewApp(
-          { pullRequestNumber, ref, repositoryName, reviewAppName, parentApp, shouldRemovePostgresAddon },
+          {
+            pullRequestNumber,
+            ref,
+            repositoryName,
+            reviewAppName,
+            parentApp,
+            shouldRemovePostgresAddon,
+          },
           { reviewAppRepo, scalingoClient },
         );
 
@@ -1495,7 +1630,14 @@ Removed review apps: pix-api-maddo-review-pr123`);
 
           // when
           await githubController.createReviewApp(
-            { pullRequestNumber, ref, repositoryName, reviewAppName, parentApp, shouldRemovePostgresAddon },
+            {
+              pullRequestNumber,
+              ref,
+              repositoryName,
+              reviewAppName,
+              parentApp,
+              shouldRemovePostgresAddon,
+            },
             { reviewAppRepo, scalingoClient },
           );
 
@@ -1559,7 +1701,9 @@ Removed review apps: pix-api-maddo-review-pr123`);
 
         // then
         expect(scalingoClientInstance.reviewAppExists).to.have.been.calledWithExactly(reviewAppName);
-        expect(reviewAppRepo.remove).to.have.been.calledWithExactly({ name: reviewAppName });
+        expect(reviewAppRepo.remove).to.have.been.calledWithExactly({
+          name: reviewAppName,
+        });
         expect(scalingoClientInstance.deleteReviewApp).to.have.been.calledWithExactly(reviewAppName);
       });
     });
@@ -1584,7 +1728,9 @@ Removed review apps: pix-api-maddo-review-pr123`);
 
         // then
         expect(scalingoClientInstance.reviewAppExists).to.have.been.calledWithExactly(reviewAppName);
-        expect(reviewAppRepo.remove).to.have.been.calledWithExactly({ name: reviewAppName });
+        expect(reviewAppRepo.remove).to.have.been.calledWithExactly({
+          name: reviewAppName,
+        });
       });
     });
   });
@@ -1634,7 +1780,10 @@ Removed review apps: pix-api-maddo-review-pr123`);
 
       // then
       expect(result).to.equal('Deployed on PR 123 in repository pix');
-      expect(reviewAppRepo.listForPullRequest).to.have.been.calledWithExactly({ repository: 'pix', prNumber: 123 });
+      expect(reviewAppRepo.listForPullRequest).to.have.been.calledWithExactly({
+        repository: 'pix',
+        prNumber: 123,
+      });
       expect(scalingoClientInstance.deployUsingSCM).to.have.been.calledTwice;
       expect(scalingoClientInstance.deployUsingSCM.firstCall).to.have.been.calledWithExactly(
         'pix-api-review-pr123',
@@ -1683,7 +1832,10 @@ Removed review apps: pix-api-maddo-review-pr123`);
       };
 
       // when
-      await githubController.handlePullRequestReopened(request, { updateMessageToPullRequest, githubService });
+      await githubController.handlePullRequestReopened(request, {
+        updateMessageToPullRequest,
+        githubService,
+      });
 
       // then
       expect(updateMessageToPullRequest).to.have.been.calledWithExactly({
@@ -1788,7 +1940,10 @@ Removed review apps: pix-api-maddo-review-pr123`);
       });
       expect(githubService.editPullRequestComment).to.have.been.calledOnce;
       const { repositoryName, commentId, newComment } = githubService.editPullRequestComment.firstCall.args[0];
-      expect({ repositoryName, commentId }).to.deep.equal({ repositoryName: 'pix', commentId: 2 });
+      expect({ repositoryName, commentId }).to.deep.equal({
+        repositoryName: 'pix',
+        commentId: 2,
+      });
       expect(getCheckedAppNames(newComment)).to.deep.equal(['pix-api-review', 'pix-api-maddo-review']);
     });
 
@@ -1816,7 +1971,10 @@ Removed review apps: pix-api-maddo-review-pr123`);
         });
         expect(githubService.editPullRequestComment).to.have.been.calledOnce;
         const { repositoryName, commentId, newComment } = githubService.editPullRequestComment.firstCall.args[0];
-        expect({ repositoryName, commentId }).to.deep.equal({ repositoryName: 'pix', commentId: 2 });
+        expect({ repositoryName, commentId }).to.deep.equal({
+          repositoryName: 'pix',
+          commentId: 2,
+        });
         expect(getCheckedAppNames(newComment)).to.have.members([
           'pix-api-review',
           'pix-api-maddo-review',
