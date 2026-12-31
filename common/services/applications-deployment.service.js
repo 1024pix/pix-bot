@@ -52,7 +52,7 @@ async function _checkIfAllApplicationsHasDeployed({ version, environment }) {
   return applications.every((app) => app.isDeployed);
 }
 
-export async function _handleJira(version) {
+async function _handleJira(version) {
   try {
     const versions = await getVersionList();
     const jiraVersion = versions.find(({ name }) => name === version);
