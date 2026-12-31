@@ -1,5 +1,54 @@
 # pix-bot Changelog
 
+## v2.17.2 (31/12/2026)
+
+
+### :rocket: Amélioration
+- [#803](https://github.com/1024pix/pix-bot/pull/803) [FEATURE] Déploie automatiquement les review apps des PR créées par Pix Service.
+
+### :building_construction: Tech
+- [#796](https://github.com/1024pix/pix-bot/pull/796) [TECH] remove specific route for metabase deploy, use generic.
+- [#795](https://github.com/1024pix/pix-bot/pull/795) [TECH] remove specific geo-api commands, now using standard release autodeploy.
+- [#774](https://github.com/1024pix/pix-bot/pull/774) [TECH] Analyse des dépendances avec Deptrack.
+
+### :arrow_up: Montée de version
+- [#773](https://github.com/1024pix/pix-bot/pull/773) [BUMP] Update linters (root).
+- [#797](https://github.com/1024pix/pix-bot/pull/797) [BUMP] Update dependency cron to v5 (root).
+- [#768](https://github.com/1024pix/pix-bot/pull/768) [BUMP] Update dependency scalingo to v0.24.11 (root).
+- [#802](https://github.com/1024pix/pix-bot/pull/802) [BUMP] Update dependency axios to v1.23.0 (root).
+- [#801](https://github.com/1024pix/pix-bot/pull/801) [BUMP] Update dependency @hapi/hapi to v21.4.15 (root).
+- [#800](https://github.com/1024pix/pix-bot/pull/800) [BUMP] Update dependency lint-staged to v17.7.1 (root).
+- [#794](https://github.com/1024pix/pix-bot/pull/794) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.16 (root).
+- [#790](https://github.com/1024pix/pix-bot/pull/790) [BUMP] Update Node.js to v24.24.0 (.circleci,root).
+- [#793](https://github.com/1024pix/pix-bot/pull/793) [BUMP] Update dependency simple-git to v4.3.0 (root).
+- [#792](https://github.com/1024pix/pix-bot/pull/792) [BUMP] Update 1024pix/check-dependency-track-action action to v1.4.0 (.github/workflows).
+- [#791](https://github.com/1024pix/pix-bot/pull/791) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.15 (root).
+- [#789](https://github.com/1024pix/pix-bot/pull/789) [BUMP] Update dependency simple-git to v4.2.1 (root).
+- [#788](https://github.com/1024pix/pix-bot/pull/788) [BUMP] Update dependency lint-staged to v17.7.0 (root).
+- [#787](https://github.com/1024pix/pix-bot/pull/787) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.14 (root).
+- [#786](https://github.com/1024pix/pix-bot/pull/786) [BUMP] Update dependency axios to v1.22.0 (root).
+- [#785](https://github.com/1024pix/pix-bot/pull/785) [BUMP] Update 1024pix/check-dependency-track-action action to v1.3.1 (.github/workflows).
+- [#784](https://github.com/1024pix/pix-bot/pull/784) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.13 (root).
+- [#783](https://github.com/1024pix/pix-bot/pull/783) [BUMP] Update Node.js to v24.23.0 (.circleci,root).
+- [#782](https://github.com/1024pix/pix-bot/pull/782) [BUMP] Update dependency nock to v15.0.7 (root).
+- [#781](https://github.com/1024pix/pix-bot/pull/781) [BUMP] Update dependency lint-staged to v17.6.3 (root).
+- [#780](https://github.com/1024pix/pix-bot/pull/780) [BUMP] Update dependency @hapi/hapi to v21.4.14 (root).
+- [#779](https://github.com/1024pix/pix-bot/pull/779) [BUMP] Update dependency cron to v4.4.2 (root).
+- [#778](https://github.com/1024pix/pix-bot/pull/778) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.12 (root).
+- [#777](https://github.com/1024pix/pix-bot/pull/777) [BUMP] Update dependency lint-staged to v17.6.2 (root).
+- [#776](https://github.com/1024pix/pix-bot/pull/776) [BUMP] Update dependency cron to v4.4.1 (root).
+- [#775](https://github.com/1024pix/pix-bot/pull/775) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.11 (root).
+- [#772](https://github.com/1024pix/pix-bot/pull/772) [BUMP] Update dependency simple-git to v4.1.0 (root).
+- [#771](https://github.com/1024pix/pix-bot/pull/771) [BUMP] Update dependency lint-staged to v17.6.1 (root).
+- [#769](https://github.com/1024pix/pix-bot/pull/769) [BUMP] Update linters (root).
+- [#767](https://github.com/1024pix/pix-bot/pull/767) [BUMP] Update Node.js to v24.22.3.
+- [#766](https://github.com/1024pix/pix-bot/pull/766) [BUMP] Update dependency dotenv to v18.0.10 (root).
+- [#765](https://github.com/1024pix/pix-bot/pull/765) [BUMP] Update dependency axios to v1.21.1 (root).
+- [#764](https://github.com/1024pix/pix-bot/pull/764) [BUMP] Update dependency @1024pix/scalingo-review-app-manager to v2.2.10 (root).
+
+### :coffee: Autre
+- [#799](https://github.com/1024pix/pix-bot/pull/799) Remove metabase deploy.
+
 ## v2.17.1 (19/11/2026)
 
 
